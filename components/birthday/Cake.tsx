@@ -1,4 +1,5 @@
 import styles from "./cake.module.css";
+import type { CSSProperties } from "react";
 
 type CakeProps = {
   /** true : bougies allumées, false : bougies éteintes */
@@ -109,8 +110,7 @@ export default function Cake({ lit, className }: CakeProps) {
             cy="64"
             r="34"
             fill="url(#cake-glow)"
-            className={styles.glow}
-            data-lit={lit}
+            className={`${styles.glow} ${!lit ? styles.glowOff : ""}`}
           />
 
           {/* Corps de la bougie */}
@@ -152,26 +152,31 @@ export default function Cake({ lit, className }: CakeProps) {
           </g>
 
           {/* Mèche */}
-          <rect x={c.x - 1} y="77" width="2" height="8" rx="1" fill="#343126" />
+          <rect
+            x={c.x - 1}
+            y="58"
+            width="2"
+            height="12"
+            rx="1"
+            fill="#343126"
+          />
 
           {/* Fumée à l'extinction */}
-          <g transform={`translate(${c.x} 74)`}>
+          <g transform={`translate(${c.x} 82)`}>
             <path
               d="M0 0 C-6 -10 6 -18 0 -30"
               fill="none"
               stroke="#827b6b"
               strokeWidth="2"
               strokeLinecap="round"
-              className={styles.smoke}
-              data-lit={lit}
+              className={`${styles.smoke} ${!lit ? styles.smokeOn : ""}`}
             />
           </g>
 
           {/* Flamme */}
-          <g transform={`translate(${c.x} 78)`}>
+          <g transform={`translate(${c.x} 70)`}>
             <g
-              className={styles.flame}
-              data-lit={lit}
+              className={`${styles.flame} ${!lit ? styles.flameOff : ""}`}
               style={{ animationDelay: c.delay }}
             >
               <path

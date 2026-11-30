@@ -8,7 +8,7 @@ const CLAUSE_END = new Set([",", ";", ":"]);
 /** Petite pause avant la première lettre. */
 const FIRST_DELAY_MS = 600;
 /** Durée visée pour l'écriture complète, quelle que soit la longueur. */
-const TARGET_DURATION_MS = 16000;
+const TARGET_DURATION_MS = 20000;
 
 type UseTypewriterOptions = {
   /** L'écriture ne démarre que lorsque ce booléen passe à true. */
