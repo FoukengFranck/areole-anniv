@@ -1,0 +1,108 @@
+/* ---------- Ambiance : étincelles qui montent ---------- */
+.field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.spark {
+    position: absolute;
+    bottom: -16px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            #fffdf8 0%,
+            #f4d76e 45%,
+            rgba(244, 215, 110, 0) 72%);
+    opacity: 0;
+    animation: rise var(--dur) linear var(--delay) infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    85% {
+        opacity: 0.55;
+    }
+
+    100% {
+        transform: translate3d(var(--drift), -110dvh, 0);
+        opacity: 0;
+    }
+}
+
+/* ---------- Éclat : jaillit du centre, une seule fois ---------- */
+.burst {
+    position: fixed;
+    left: 50%;
+    top: 45%;
+    z-index: 5;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.piece {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    background: #f4d76e;
+    opacity: 0;
+    animation: burst 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
+}
+
+.dot {
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffdf8 0%, #f4d76e 60%);
+}
+
+.star {
+    clip-path: polygon(50% 0%,
+            62% 38%,
+            100% 50%,
+            62% 62%,
+            50% 100%,
+            38% 62%,
+            0% 50%,
+            38% 38%);
+    background: #c9a45c;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(var(--dx), var(--dy), 0) scale(1) rotate(160deg);
+        opacity: 0;
+    }
+}
+
+/* Animations réduites : on masque simplement les particules */
+@media (prefers-reduced-motion: reduce) {
+
+    .field,
+    .burst {
+        display: none;
+    }
+}

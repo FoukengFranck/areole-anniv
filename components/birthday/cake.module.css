@@ -1,0 +1,85 @@
+/* Flamme : vacille tant que la bougie est allumée */
+.flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: flicker 1.3s ease-in-out infinite;
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+.flame[data-lit="false"] {
+    animation: none;
+    opacity: 0;
+    transform: scale(0.2) translateY(-4px);
+}
+
+@keyframes flicker {
+
+    0%,
+    100% {
+        transform: scale(1, 1) rotate(-1.5deg);
+    }
+
+    25% {
+        transform: scale(0.94, 1.06) rotate(1.5deg);
+    }
+
+    50% {
+        transform: scale(1.04, 0.96) rotate(-0.5deg);
+    }
+
+    75% {
+        transform: scale(0.97, 1.04) rotate(2deg);
+    }
+}
+
+/* Halo lumineux derrière chaque flamme */
+.glow {
+    animation: breathe 2.2s ease-in-out infinite;
+    transition: opacity 0.5s ease;
+}
+
+.glow[data-lit="false"] {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Mince filet de fumée, visible seulement quand la bougie vient de s'éteindre */
+.smoke {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+}
+
+.smoke[data-lit="false"] {
+    animation: smoke 2s ease-out forwards;
+}
+
+@keyframes smoke {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scaleY(0.6);
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-22px) scaleY(1.2);
+    }
+}
